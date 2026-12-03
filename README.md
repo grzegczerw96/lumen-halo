@@ -23,7 +23,6 @@ Dowolny serwer HTTP w tym folderze, np. `python -m http.server 5185`, potem http
 ## Co gdzie jest
 
 - `index.html` — cała strona: treść i cały CSS
-- `lumen.html` — dawny adres strony, przenosi na `./` razem z kotwicą (np. `#kontakt`)
 - `js/lumen.js` — rdzeń bez three.js: przypięcia sekcji, menu, konfigurator, stan modelu z przewijania
 - `js/lumen-3d.js` — płótno 3D, wczytywane dopiero po starcie strony; `js/halo-worker.js` liczy model w osobnym wątku
 - `js/halo-model.js` — model słuchawek w kodzie (geometria, materiały); `js/knit.js` — tekstury dzianiny; `js/palettes.js` — kolory
