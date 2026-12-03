@@ -1,5 +1,5 @@
 // Tekstury dzianiny (kolor i mapa normalnych, 512 × 512) liczone piksel po pikselu. To najdłuższa część budowy modelu,
-// więc strona liczy je w osobnym wątku (knit-worker.js), a główny wątek w tym czasie przewija stronę.
+// więc strona liczy je w osobnym wątku (halo-worker.js), a główny wątek w tym czasie przewija stronę.
 // Bez zależności (także bez three.js), żeby wątek wczytał tylko ten plik.
 // Wiersze są zapisane od dołu (jak w teksturze WebGL), więc obraz wygląda tak samo jak dawny canvas z flipY.
 export const KNIT_TS = 512;

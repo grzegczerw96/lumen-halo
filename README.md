@@ -20,16 +20,14 @@ Strona: https://grzegczerw96.github.io/lumen-halo/
 
 Dowolny serwer HTTP w tym folderze, np. `python -m http.server 5185`, potem http://localhost:5185/. Moduły JavaScript nie działają z `file://`, więc potrzebny jest serwer.
 
-Dopiski w adresie: `?sprawdz` pokazuje w rogu odstęp modelu od tekstu i liczbę klatek, `?debug` udostępnia stan strony w konsoli (`window.__lumen`, `window.__box()`), `?reduce` wymusza ograniczony ruch.
-
 ## Co gdzie jest
 
-- `index.html` — przekierowanie na `lumen.html`
-- `lumen.html` — cała strona: treść i cały CSS
+- `index.html` — cała strona: treść i cały CSS
+- `lumen.html` — dawny adres strony, przenosi na `./` razem z kotwicą (np. `#kontakt`)
 - `js/lumen.js` — rdzeń bez three.js: przypięcia sekcji, menu, konfigurator, stan modelu z przewijania
 - `js/lumen-3d.js` — płótno 3D, wczytywane dopiero po starcie strony; `js/halo-worker.js` liczy model w osobnym wątku
 - `js/halo-model.js` — model słuchawek w kodzie (geometria, materiały); `js/knit.js` — tekstury dzianiny; `js/palettes.js` — kolory
-- `js/feather.js` — piórko z finału; `js/sprawdz.js` — tryb `?sprawdz`
+- `js/feather.js` — piórko z finału
 - `fonts/` — Geist (licencja OFL, `fonts/OFL.txt`)
 - `img/` — zdjęcie Startu: `hero.webp` i węższy kadr na telefon `hero-m.webp`
 - three.js 0.170, GSAP 3.12.5 (ScrollTrigger) i Lenis 1.1.13 są ładowane z CDN

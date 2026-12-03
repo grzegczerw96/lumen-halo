@@ -38,14 +38,9 @@ export function studioEnv(renderer) {
   return tex;
 }
 
-// Zwraca grupę z modelem w jednostkach z pomiarów (1 j. ≈ 5 cm) i materiały, którymi zmienia się kolor.
-// knit: tekstury dzianiny z knitData(). Strona dzieli to na dwie części: geometrię i tekstury liczy osobny wątek
-// (halo-worker.js), a materiały powstają na głównym wątku (haloMaterials), bo potrzebują renderera.
-export function buildHalo(renderer, knit = knitData()) {
-  const M = haloMaterials(renderer, knit);
-  return { ...haloGeometry(M), M };
-}
-
+// Materiały, którymi zmienia się kolor; knit: tekstury dzianiny z knitData(). Model powstaje w dwóch częściach:
+// geometrię (haloGeometry, jednostki z pomiarów, 1 j. ≈ 5 cm) i tekstury liczy osobny wątek (halo-worker.js),
+// a materiały powstają tutaj, na głównym wątku, bo potrzebują renderera.
 export function haloMaterials(renderer, knit = knitData()) {
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const canvasTex = (s, px, srgb) => {
@@ -124,7 +119,7 @@ export function haloGeometry(M) {
     return g;
   }
 
-  // Proporcje: widok z boku i 3/4 według zdjęć produktu (do-ai-3d/3-kreda.png, 5-grafit.png), widok z przodu według
+  // Proporcje: widok z boku i 3/4 według zdjęć produktu (kolory Kreda i Grafit), widok z przodu według
   // generatora 3D (Meshy, z przodu: wysokość poduszki D = 250 px). 1 j. ≈ 5 cm, poduszka Ø ok. 1,98 (= D):
   const R = 0.93;          // promień metalowego pierścienia z tyłu, przy poduszce
   const RF = 0.875;        // promień ceramicznego frontu; pierścień rozszerza się od frontu do tyłu jak szeroka fazka

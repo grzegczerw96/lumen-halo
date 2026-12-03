@@ -6,8 +6,8 @@
 import { PALETTES } from './palettes.js';
 
 gsap.registerPlugin(ScrollTrigger);
-// ograniczony ruch (ustawienie systemu „Efekty animacji”); ?reduce w adresie wymusza go do sprawdzenia
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('reduce');
+// ograniczony ruch (ustawienie systemu „Efekty animacji”)
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // sam ekran dotykowy (telefon, tablet): przewijanie przejmuje skrypt (ScrollTrigger.normalizeScroll), więc sekcje, napisy
 // i model jadą w tej samej klatce, a pasek adresu nie chowa się w trakcie (inaczej zmienia się wysokość okna)
 const touch = ScrollTrigger.isTouch === 1;
@@ -620,11 +620,6 @@ else {
   const later = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(fetch3D, { timeout: 2000 }) : fetch3D()), 1500);
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 }
-
-// diagnostyka (tylko z ?debug albo ?sprawdz w adresie): test ciągłości ujęć i odstępów modelu od tekstu
-if (/debug|sprawdz/.test(location.search)) { window.__lumen = { scrollState, B, rig, L, get G() { return G; }, halfH, halfW, MODEL_H }; window.__box = () => G.box(); }
-// ?sprawdz: odstęp modelu od tekstu, rozmiar okna i klatki na sekundę w rogu ekranu (js/sprawdz.js)
-if (location.search.includes('sprawdz')) import('./sprawdz.js');
 
 // ---------- Dane (telefon): wszystkie wiersze w arkuszu od dołu ----------
 {

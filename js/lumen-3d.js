@@ -377,18 +377,6 @@ export async function start(C) {
   await pause();
   renderer.render(scene, camera);
 
-  // diagnostyka (_pomiar.js): obrys modelu albo piórka na ekranie z rzutu wierzchołków w bieżącym ujęciu
-  const vTmp = new THREE.Vector3();
-  function box() {
-    pivot.updateMatrixWorld(true); camera.updateMatrixWorld();
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    const add = (m, k) => { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i += k) { vTmp.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).project(camera); const x = (vTmp.x * 0.5 + 0.5) * innerWidth, y = (-vTmp.y * 0.5 + 0.5) * innerHeight; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } };
-    const fe = feather && feather.visible && rig.wave > 0.5;
-    // piórko: cała płaszczyzna (z przezroczystymi brzegami), więc obrys jest z zapasem
-    if (fe) add(fMesh, 3); else halo.traverse((o) => { if (o.isMesh) add(o, 5); });
-    return { x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1), op: +canvas.style.opacity, feather: fe, e: lastE.toFixed(2), wave: rig.wave.toFixed(2) };
-  }
-
-  const G = { ready: false, featherOff: null, featherScale: 1, resize, measure: placeLoupes, frame, buildDust: buildFeather, box, get dust() { return feather; } };
+  const G = { ready: false, featherOff: null, featherScale: 1, resize, measure: placeLoupes, frame, buildDust: buildFeather, get dust() { return feather; } };
   return G;
 }
