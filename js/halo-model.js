@@ -1,5 +1,5 @@
 // Model słuchawek Lumen Halo zbudowany w kodzie: geometria, materiały i tekstury rysowane w canvasie,
-// plus studio do odbić. Jedno źródło dla prototypu halo-3d.html i strony lumen.html.
+// plus studio do odbić. Używa go strona (lumen-3d.js) i wątek, który liczy geometrię (halo-worker.js).
 // pełny adres zamiast „three”: wątek (halo-worker.js) nie widzi mapy importów strony; to ten sam plik, więc ten sam moduł
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 import { knitData, vnoise } from './knit.js';

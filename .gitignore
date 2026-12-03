@@ -1,8 +1,2 @@
-# materiały robocze, niepotrzebne na stronie
-do-ai-3d/
-wersje/
-models/
-_render*.html
-_pomiar.js
-_porownaj.js
-_figma-pomiar.json
+CLAUDE.md
+.claude/
